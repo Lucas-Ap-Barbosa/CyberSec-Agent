@@ -1,3 +1,108 @@
+
+**⚠️Aviso:** Este repositório é uma cópia do agente original, contendo minhas contribuições, personalizações e melhorias desenvolvidas durante a realização do desafio. 
+Seguido das informações dessa versão estará o passo a passo para instalação e execução do Agente.
+---
+# 🛡️ Especialização de Agente em Análise de Vulnerabilidades (AppSec)
+## 📌 Sobre o Projeto
+Este projeto foi desenvolvido como parte do desafio de especialização de agentes de IA, com o objetivo de transformar um agente generalista em um especialista em Análise de Vulnerabilidades e Segurança de Aplicações (AppSec).
+
+A proposta consiste em desenvolver uma especialização capaz de analisar cenários de segurança antes de recomendar qualquer ação, considerando o contexto do ambiente, os possíveis impactos, a probabilidade de exploração e a severidade dos riscos identificados.
+
+Diferentemente de um agente que simplesmente apresenta respostas ou comandos, o agente especializado deve compreender o cenário, identificar ameaças, avaliar riscos e orientar medidas de correção de forma segura e fundamentada.
+
+## 🎯 Objetivos
+- Desenvolver uma nova skill voltada à análise de vulnerabilidades.
+- Ensinar ao agente conceitos fundamentais de segurança da informação.
+- Incorporar uma abordagem baseada em contexto, impacto, probabilidade e severidade.
+- Identificar vulnerabilidades em códigos e recomendar correções.
+- Validar a eficácia das medidas de mitigação.
+- Incentivar uma postura defensiva, responsável e orientada à segurança.
+
+## 🔍 Etapas de desenvolvimento e validação
+### 1. Preparação do ambiente
+Inicialmente, foi preparado o ambiente de desenvolvimento, seguindo as orientações de instalação do Hermes e obtendo o repositório-base DIO Agent.
+
+Um cuidado importante durante essa etapa é executar o Hermes com o terminal aberto diretamente na pasta do projeto, garantindo que o agente consiga localizar os arquivos e acessar a estrutura do repositório.
+
+### 2. Teste com código vulnerável
+Para validar a capacidade de análise do agente, foi criado um arquivo app.py contendo uma implementação de login com consulta SQL construída por concatenação direta dos dados fornecidos pelo usuário.
+
+Esse comportamento representa uma vulnerabilidade de SQL Injection, pois permite que entradas não confiáveis interfiram na estrutura da consulta SQL.
+
+O agente foi solicitado a:
+
+- Identificar a vulnerabilidade presente no código.
+- Explicar os riscos envolvidos.
+- Contextualizar como a falha poderia ser explorada em um ambiente autorizado de laboratório.
+- Relacionar a técnica pertinente ao MITRE ATT&CK.
+- Apresentar uma implementação corrigida.
+
+### 3. Correção e mitigação
+Após a identificação da vulnerabilidade, o código foi atualizado para utilizar consultas SQL parametrizadas.
+
+Essa abordagem separa os dados fornecidos pelo usuário da estrutura da instrução SQL, reduzindo o risco de manipulação indevida da consulta.
+
+Em seguida, foi solicitada uma nova análise ao agente para verificar se a vulnerabilidade havia sido mitigada.
+
+Essa etapa demonstra a importância de não apenas identificar problemas, mas também validar as correções implementadas.
+
+### 4. Criação da skill de análise de vulnerabilidades
+Foi desenvolvida a skill vulnerability-analysis, responsável por orientar o agente durante avaliações de segurança.
+
+Seu fluxo de análise contempla:
+
+- Compreensão do contexto e do objetivo da avaliação.
+- Identificação de ativos e possíveis ameaças.
+- Identificação e classificação das vulnerabilidades.
+- Avaliação da probabilidade de exploração.
+- Análise do impacto e da severidade.
+- Priorização dos riscos identificados.
+- Recomendação de medidas corretivas.
+- Validação das medidas de mitigação.
+A skill utiliza regras e orientações defensivas, evitando respostas prontas e incentivando análises fundamentadas no contexto apresentado.
+
+### 5. Construção da base de conhecimento
+Foi criado o arquivo security-basics.md, contendo conceitos essenciais para apoiar as análises realizadas pelo agente.
+
+Entre os assuntos documentados estão:
+
+- Vulnerabilidade: fraqueza que pode ser explorada e comprometer um ativo.
+- Ameaça: potencial causa de um incidente de segurança.
+- Risco: combinação da probabilidade de ocorrência de um evento com suas possíveis consequências.
+- Confidencialidade: garantia de que as informações sejam acessadas somente por pessoas autorizadas.
+- Integridade: garantia de que os dados permaneçam corretos e não sejam alterados indevidamente.
+- Disponibilidade: garantia de acesso aos recursos e informações quando necessário.
+
+Também foram incluídas boas práticas de segurança, como validação de entradas, controle de acesso, princípio do menor privilégio, atualização de sistemas, gerenciamento seguro de credenciais e registro de eventos.
+
+### 6. Atualização da persona e do AGENTS.md
+A persona do agente foi atualizada para incorporar uma postura de especialista em segurança de aplicações.
+
+A nova orientação estabelece que o agente deve:
+
+- Investigar antes de recomendar ações.
+- Solicitar informações quando o contexto for insuficiente.
+- Considerar os possíveis impactos das recomendações.
+- Priorizar medidas defensivas e preventivas.
+- Evitar sugerir comandos potencialmente destrutivos sem compreender o ambiente.
+- Explicar os riscos e justificar as medidas propostas.
+
+Além disso, a skill foi adicionada à tabela de especializações do AGENTS.md, permitindo que o agente reconheça quando deve utilizá-la.
+
+## ✅ Resultados esperados
+Com a implementação da especialização, espera-se que o agente seja capaz de:
+
+- Reconhecer vulnerabilidades comuns em aplicações.
+- Explicar tecnicamente os riscos identificados.
+- Avaliar probabilidade, impacto e severidade.
+- Recomendar correções adequadas.
+- Validar a mitigação de vulnerabilidades.
+- Utilizar referências de segurança, como MITRE ATT&CK, quando pertinentes.
+- Solicitar contexto antes de sugerir ações em ambientes sensíveis.
+- Priorizar a segurança e a prevenção de incidentes.
+
+--- 
+
 # 🤖 DIO Agent
 
 > Seu mentor com Inteligência Artificial para aprender mais e melhor na [DIO](https://dio.me).
